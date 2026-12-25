@@ -11,6 +11,10 @@ const METHOD_CURRENCY = { zalopay: "VND", paypal: "USD" };
 // The exchange rate is live, so a fee may move a little between the quote and the payment.
 const FEE_TOLERANCE = 0.02;
 
+// ZALOPAY_TEST_AMOUNT (wrangler.toml): while it is set, every Zalopay payment takes only this many đồng, to
+// record or try a real payment. The page keeps showing the full price. Remove it before selling.
+const zalopayTestAmount = (env) => Math.max(0, Math.round(Number(env.ZALOPAY_TEST_AMOUNT) || 0));
+
 export const payments = createPaymentKit({
   providers: { zalopay: zalopayProvider(), paypal: paypalProvider() },
   returnPath: "/#order-payment",
@@ -53,12 +57,14 @@ export const payments = createPaymentKit({
 
     const units = items.reduce((sum, item) => sum + item.quantity, 0);
     const lines = items.map((i) => `${i.quantity}x ${i.publicReference} (${i.variant})`).join("; ");
+    const testAmount = body.method === "zalopay" ? zalopayTestAmount(env) : 0;
     return {
-      amounts: { [currency]: total },
+      amounts: { [currency]: testAmount || total },
+      ...(testAmount ? { quotedAmount: total } : {}),
       // Shown on the gateway's page; a cart can hold many items, so it stays a short summary.
       description: `LOCKOUT TAGOUT - ${items.length} san pham / ${units} don vi`,
       columns: {
-        payment_type: "full",
+        payment_type: testAmount ? "test" : "full",
         order_total_vnd: totalVnd, // goods + VAT 10% + shipping
         shipping_fee_vnd: feeVnd,
         customer_name: body.customerName || null,

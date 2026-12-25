@@ -49,8 +49,9 @@ export function createPaymentService({ apiBase = null, methods = {} } = {}, fetc
         shippingService: shipping.service, shippingFee: payment.charge.shippingFee,
         items: draft.items.map(item => ({ sku: item.barcode, quantity: item.quantity })),
       });
-      // The server works the total out itself; it must be the charge the customer was shown.
-      if (Number(result.amount) !== payment.charge.amount || result.currency !== payment.charge.currency) throw new PaymentClientError('shipping_changed');
+      // The server works the total out itself; it must be the charge the customer was shown (quotedAmount:
+      // sent when ZALOPAY_TEST_AMOUNT makes the gateway take less than that).
+      if (Number(result.quotedAmount ?? result.amount) !== payment.charge.amount || result.currency !== payment.charge.currency) throw new PaymentClientError('shipping_changed');
       remember({ orderId: result.orderId, payUrl: result.payUrl, currency: draft.currency, amountDueNow: draft.payment.amountDueNow });
       return { orderId: result.orderId };
     },

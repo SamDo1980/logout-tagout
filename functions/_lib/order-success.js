@@ -14,7 +14,7 @@ function parseItems(order) {
 const CARRIERS = { viettelpost: "Viettel Post", fedex: "FedEx" };
 
 // SO -> confirm -> invoice -> post -> register payment, all in VND; the result is kept in table odoo_sync.
-export const handlePaymentSuccess = runAfterPaid([
+const forwardOrder = runAfterPaid([
   odooSaleOrderStep({
     record: (env, order, result) => setOdooResult(env.DB, order.id, result),
     toSaleOrder: (order, env) => {
@@ -75,3 +75,10 @@ export const handlePaymentSuccess = runAfterPaid([
     }),
   }),
 ]);
+
+// Payments made with ZALOPAY_TEST_AMOUNT are not sales: they stay out of Odoo (which also emails the customer)
+// and the Google Sheet.
+export const handlePaymentSuccess = async (env, order) => {
+  if (order.payment_type === "test") return;
+  await forwardOrder(env, order);
+};
