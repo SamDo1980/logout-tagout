@@ -1,0 +1,6 @@
+tmp/
+.env
+.dev.vars
+.wrangler/
+# Odoo export with cost prices: keep it out of git.
+data-source/loto-shipping-odoo.xlsx

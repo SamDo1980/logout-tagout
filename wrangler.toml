@@ -1,0 +1,57 @@
+name = "lockout-tagout"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "."
+
+# TODO: create the database (`wrangler d1 create lockout-tagout`), paste its id here, then run
+# `wrangler d1 execute lockout-tagout --remote --file=./schema.sql`.
+[[d1_databases]]
+binding = "DB"
+database_name = "lockout-tagout"
+database_id = "3cd0c3b1-9c42-4bfe-83fc-ff2562fb7ebc"
+
+[vars]
+# Official domain of this site, e.g. "https://<site>.handyman.vn". Empty = the domain of the request.
+SITE_URL = ""
+# "sandbox" or "live". PayPal secrets: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID.
+PAYPAL_ENV = "sandbox"
+PAYPAL_BRAND_NAME = "Handyman"
+# Odoo (same as Calibration Gas): sales order -> confirm -> invoice -> post -> register payment. Secret: ODOO_API_KEY.
+# Products are matched by Internal Reference (functions/_lib/loto-items.json); they must already exist in Odoo.
+ODOO_URL = "https://dlvcorpodoo.odoo.com"
+ODOO_DB = "samdo1980-dlvcorpodoo-main-36621845"
+ODOO_USERNAME = "bao.la@samaser.com.vn"
+# Công ty nhận đơn (DLV) và sổ nhật ký ghi tiền của từng cổng (ID trong Odoo).
+ODOO_COMPANY_ID = "13"
+ODOO_JOURNAL_ZALOPAY = "63"
+ODOO_JOURNAL_PAYPAL = "63"
+# Bỏ trống = tự tìm thuế bán ra 10% của công ty 13; phí ship không cộng thuế.
+# ODOO_SALE_TAX_ID = ""
+# ODOO_SHIPPING_TAX_ID = ""
+# Delivery Date trên SO = ngày thanh toán + số ngày này (kế toán/kho sửa lại được trong Odoo).
+ODOO_DELIVERY_DAYS = "7"
+# Odoo gửi email đơn hàng cho khách: đang tắt. Mở dòng dưới khi muốn gửi.
+# ODOO_SEND_EMAIL = "true"
+
+# Apps Script Web app URL of the order sheet. Empty = no sheet row is written.
+GOOGLE_SHEETS_WEBHOOK_URL = ""
+
+# Shipping inside Vietnam: Viettel Post. Secrets: VTP_USERNAME, VTP_PASSWORD (or VTP_TOKEN).
+VTP_API_BASE = "https://partner.viettelpost.vn"
+VTP_SENDER_ADDRESS = "29 Nguyễn Văn Quỳ, Phường Tân Thuận, Thành phố Hồ Chí Minh"
+# Service codes the customer can pick from.
+VTP_SERVICES = "VTK,VCN,VHT"
+
+# Shipping outside Vietnam: FedEx rates. Secrets: FEDEX_API_KEY, FEDEX_SECRET_KEY, FEDEX_ACCOUNT_NUMBER.
+# "sandbox" or "live".
+FEDEX_ENV = "sandbox"
+# Most the company pays towards a FedEx fee per order. "0" = the customer pays it all.
+SHIPPING_SUBSIDY_CAP_VND = "0"
+SHIPPING_SUBSIDY_CAP_USD = "0"
+# Backup exchange rate, used only when the live sources are down.
+SHIPPING_FX_VND_PER_USD = "26000"
+
+# ZaloPay runs on its sandbox until this line is on. Secrets: ZALOPAY_APP_ID, ZALOPAY_KEY1, ZALOPAY_KEY2.
+# ZALOPAY_ENDPOINT = "https://openapi.zalopay.vn/v2/create"
+# Shown in the customer's ZaloPay history as "<name> - Thanh toán đơn hàng #<order id>".
+ZALOPAY_MERCHANT_NAME = "Handyman"

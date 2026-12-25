@@ -1,0 +1,40 @@
+/* Purchase wizard, step descriptions and closing call to action (calibration-gas template spec 2026-12-04). One step on screen at a time; the bar above names the steps. */
+.purchase-stepper { margin: 0 0 20px; overflow-x: auto; scrollbar-width: none; }
+.purchase-stepper::-webkit-scrollbar { display: none; }
+.purchase-stepper-list { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; min-width: max-content; }
+.purchase-stepper-item { flex: 1 1 0; display: flex; align-items: center; min-width: 120px; }
+.purchase-stepper-item:not(:last-child)::after { content: ''; flex: 1; height: 2px; margin: 0 8px; background: var(--line); }
+.purchase-stepper-item[data-progress="complete"]:not(:last-child)::after { background: var(--navy); }
+.purchase-stepper-button { display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; }
+.purchase-stepper-button:disabled { cursor: default; }
+.purchase-stepper-dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); font-weight: 700; flex: none; }
+.purchase-stepper-item[data-progress="current"] .purchase-stepper-button { color: var(--text); font-weight: 700; }
+.purchase-stepper-item[data-progress="current"] .purchase-stepper-dot { background: var(--accent-action); color: #fff; box-shadow: none; }
+.purchase-stepper-item[data-progress="complete"] .purchase-stepper-button { color: var(--navy); }
+.purchase-stepper-item[data-progress="complete"] .purchase-stepper-dot { background: var(--navy); color: #fff; box-shadow: none; }
+.step-description { margin: 0 0 12px; color: var(--muted); font-size: var(--text-sm); }
+
+/* Wizard (2026-12-04): one step on screen at a time, no step boxes; the bar above names the steps. */
+.is-wizard .configuration-steps, .is-wizard .order-completion { display: contents; }
+.is-wizard .configuration-step:not(.is-active-step) { display: none; }
+.is-wizard .configuration-step, .is-wizard .configuration-step[data-state] { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.is-wizard .configuration-step legend { padding: 0; margin-bottom: 4px; }
+.is-wizard .configuration-step .step-number { display: none; }
+.wizard-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.wizard-pager .wizard-next { margin-left: auto; }
+.wizard-pager .button:disabled { opacity: .45; cursor: not-allowed; }
+.final-cta { padding: 56px 0; background: var(--background); text-align: center; }
+.final-cta-title { margin: 0 0 8px; }
+.final-cta-text { margin: 0 auto 20px; max-width: 560px; color: var(--muted); }
+.final-cta-sales { margin: 16px 0 0; font-size: var(--text-sm); color: var(--muted); }
+.final-cta-sales a { color: inherit; text-decoration: underline; }
+.final-cta { padding: 24px 0; }
+.final-cta-sales { margin: 0; }
+/* No cards inside the wizard (2026-12-04): checkout steps, review photo panel and divider. */
+.is-wizard #contact-shipping:not([data-state='locked']),
+.is-wizard #order-payment:not([data-state='locked']) { padding: 0; border: 0; background: none; box-shadow: none; }
+.is-wizard .edition-purchase .product-image { background: none; padding: 0; }
+.is-wizard .edition-controls { border-top: 0; padding-top: 0; }
+/* Seven steps fit the column at 1280: tighter connectors, and the bar only scrolls when it really overflows. */
+.purchase-stepper-item { flex: 1 1 auto; min-width: 0; }
+.purchase-stepper-item:not(:last-child)::after { min-width: 8px; margin: 0 6px; }

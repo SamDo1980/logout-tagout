@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Original drawing: red push-button lockout cover (cup with a padlock ear). Not taken from any photo. -->
+  <defs>
+    <linearGradient id="body" x1="0" x2="1">
+      <stop offset="0" stop-color="#a81810"/><stop offset=".22" stop-color="#e03a2c"/><stop offset=".5" stop-color="#d42a1e"/><stop offset=".85" stop-color="#b21d14"/><stop offset="1" stop-color="#8f130c"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c130c"/><stop offset="1" stop-color="#cf2c20"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e5483a"/><stop offset="1" stop-color="#a81810"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" fill="#fff"/>
+  <ellipse cx="262" cy="352" rx="165" ry="30" fill="url(#shadow)"/>
+  <!-- padlock ear, right side -->
+  <path d="M352 232 C392 222 428 226 436 246 C442 266 424 292 388 296 L352 296 Z" fill="url(#ear)"/>
+  <ellipse cx="404" cy="262" rx="15" ry="13" fill="#fff"/>
+  <ellipse cx="404" cy="262" rx="15" ry="13" fill="none" stroke="#8f130c" stroke-width="3"/>
+  <path d="M352 232 C392 222 428 226 436 246" fill="none" stroke="#f47a6c" stroke-width="3" opacity=".7"/>
+  <!-- small left lug -->
+  <path d="M140 236 C118 232 98 240 100 256 C102 270 120 278 142 280 Z" fill="url(#ear)"/>
+  <!-- cup body -->
+  <path d="M128 212 L128 312 A122 38 0 0 0 372 312 L372 212 Z" fill="url(#body)"/>
+  <path d="M128 312 A122 38 0 0 0 372 312" fill="none" stroke="#7e0f09" stroke-width="3" opacity=".6"/>
+  <!-- rim and open top -->
+  <ellipse cx="250" cy="212" rx="122" ry="38" fill="#e8483a"/>
+  <ellipse cx="250" cy="214" rx="108" ry="30" fill="url(#inner)"/>
+  <ellipse cx="250" cy="212" rx="122" ry="38" fill="none" stroke="#f89a8e" stroke-width="3" opacity=".8"/>
+  <ellipse cx="250" cy="220" rx="70" ry="14" fill="#7e0f09" opacity=".25"/>
+  <!-- highlights -->
+  <path d="M158 236 L158 306" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+  <path d="M182 244 L182 316" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+</svg>
