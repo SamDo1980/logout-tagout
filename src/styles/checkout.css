@@ -150,6 +150,8 @@
 .payment-methods .payment-method-indicator { grid-column: 1; grid-row: 1; }
 .payment-method-logo { grid-column: 2; display: block; width: 48px; height: 48px; border-radius: 11px; overflow: hidden; }
 .payment-method-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* White Zalopay tile: a thin edge so it does not melt into the white row. */
+.payment-method-logo-zalopay { outline: 1px solid #d8e1e7; outline-offset: -1px; }
 /* VietQR is a wordmark on a transparent square: give it the white tile and hairline the others have built in. */
 .payment-method-logo-bank_transfer { background: #fff; box-shadow: inset 0 0 0 1px #d8e1e7; }
 .payment-choice:disabled .payment-method-logo { opacity: .5; }

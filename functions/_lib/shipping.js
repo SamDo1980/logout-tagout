@@ -175,7 +175,7 @@ async function fedexQuote(env, { shipment, shipping, countryCode, currency }) {
   return options.length ? { available: true, currency, options } : { available: false, reason: "no_service" };
 }
 
-// customerFeeVnd: the same fee as charged by ZaloPay, which takes VND whatever currency the page shows.
+// customerFeeVnd: the same fee as charged by Zalopay, which takes VND whatever currency the page shows.
 // -> { available: true, currency, options: [{ carrier, service, name, transitDays, carrierFee, subsidy, customerFee, customerFeeVnd, customerFeeUsd }] }
 //  | { available: false, reason }
 export async function quoteShipping(env, { items, shipping, currency }) {

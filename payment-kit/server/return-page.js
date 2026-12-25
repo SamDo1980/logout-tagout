@@ -3,8 +3,8 @@
 // has returned, then closes the popup. Whether the order is really paid is still
 // decided by the server (webhook / capture), never by this page.
 //
-// Query it understands: ?cancelled=1 (PayPal cancel), ?status=<n> (ZaloPay: 1 = paid),
-// ?apptransid=<yymmdd_orderId> (ZaloPay), passed on so that other shop tabs can ignore the message.
+// Query it understands: ?cancelled=1 (PayPal cancel), ?status=<n> (Zalopay: 1 = paid),
+// ?apptransid=<yymmdd_orderId> (Zalopay), passed on so that other shop tabs can ignore the message.
 export const RETURN_CHANNEL = "payment-kit";
 
 export function returnPageResponse(siteUrl) {

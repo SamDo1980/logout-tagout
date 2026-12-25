@@ -4,12 +4,12 @@ import { PaymentError } from "../errors.js";
 const SANDBOX_ENDPOINT = "https://sb-openapi.zalopay.vn/v2/create";
 const createEndpoint = (env) => env.ZALOPAY_ENDPOINT || SANDBOX_ENDPOINT;
 const queryEndpoint = (env) => createEndpoint(env).replace(/\/create$/, "/query");
-// How long the customer has to pay (ZaloPay's own default, sent explicitly because checkPayment relies on it).
+// How long the customer has to pay (Zalopay's own default, sent explicitly because checkPayment relies on it).
 const EXPIRE_SECONDS = 15 * 60;
 // Query answers that say nothing about the payment itself: bad request, limits, maintenance, not started (-49).
 const INCONCLUSIVE = [-49, -92, -101, -401, -402, -429, -500, -999];
 
-// All three come from ZaloPay's integration email. There is no built-in fallback: ZaloPay now refuses
+// All three come from Zalopay's integration email. There is no built-in fallback: Zalopay now refuses
 // its old public test keys, and a public callback key would let anyone forge a "paid" notification.
 // Trimmed because keys pasted from an email often carry a stray space or line break.
 function credentials(env) {
@@ -66,7 +66,7 @@ export function zalopayProvider({ callbackRoute = "/api/webhook/zalopay", descri
           item,
           bank_code: "",
           expire_duration_seconds: String(EXPIRE_SECONDS),
-          // ZaloPay allows 256 characters; an order with many products is longer than that.
+          // Zalopay allows 256 characters; an order with many products is longer than that.
           description: description(order, env).slice(0, 256),
           callback_url: `${siteUrl}${callbackRoute}`,
           mac
@@ -84,7 +84,7 @@ export function zalopayProvider({ callbackRoute = "/api/webhook/zalopay", descri
       return { providerTransId: appTransId, payUrl: json.order_url };
     },
 
-    // Ask ZaloPay what became of an order -> "paid" | "failed" | "pending". "failed" is final: cancelled,
+    // Ask Zalopay what became of an order -> "paid" | "failed" | "pending". "failed" is final: cancelled,
     // refused or expired, so its link is dead and the customer needs a new payment.
     async checkPayment({ env, order, confirmPaid }) {
       const { appId, key1 } = credentials(env);

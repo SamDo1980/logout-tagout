@@ -24,7 +24,7 @@ export function createPaymentModal(checkout) {
     if (dialog.open) return;
     opener = trigger; method = state.order.payment.method; dialog.dataset.paymentMethod = method;
     const simulation = state.paymentMode === 'simulation';
-    const titles = { card: 'Card payment', paypal: 'Pay with PayPal', zalopay: 'Pay with ZaloPay', bank_transfer: 'Bank transfer (VietQR)' };
+    const titles = { card: 'Card payment', paypal: 'Pay with PayPal', zalopay: 'Pay with Zalopay', bank_transfer: 'Bank transfer (VietQR)' };
     const header = element('div', 'payment-modal-header');
     const title = element('h2', '', t(titles[method])); title.id = 'payment-modal-title';
     const dismiss = element('button', 'payment-modal-close', '×'); dismiss.type = 'button'; dismiss.setAttribute('aria-label', t('Close')); dismiss.addEventListener('click', close);
@@ -153,11 +153,11 @@ export function createPaymentModal(checkout) {
         await openGateway();
       });
     } else if (method === 'zalopay') {
-      // USD page: ZaloPay charges VND, mostly on foreign cards.
-      if (state.order.payment.charge.currency !== state.order.currency) content.append(element('p', 'paypal-modal-note', 'You will finish the payment securely on ZaloPay, by international card or with the ZaloPay app. The amount is charged in Vietnamese dong (VND); your bank converts it at its own rate.'));
-      const steps = element('ol', 'zalopay-steps'); for (const text of ['Open ZaloPay','Open QR scanner','Scan and confirm']) steps.append(element('li','',t(text))); content.append(steps);
+      // USD page: Zalopay charges VND, mostly on foreign cards.
+      if (state.order.payment.charge.currency !== state.order.currency) content.append(element('p', 'paypal-modal-note', 'You will finish the payment securely on Zalopay, by international card or with the Zalopay app. The amount is charged in Vietnamese dong (VND); your bank converts it at its own rate.'));
+      const steps = element('ol', 'zalopay-steps'); for (const text of ['Open Zalopay','Open QR scanner','Scan and confirm']) steps.append(element('li','',t(text))); content.append(steps);
       const gateway = element('div', 'simulation-gateway'); gateway.hidden = true;
-      const gatewayBrand = element('img', 'zalopay-gateway-logo'); gatewayBrand.src = imageURL(`assets/Zalopay-logo.png`); gatewayBrand.alt = 'ZaloPay';
+      const gatewayBrand = element('img', 'zalopay-gateway-logo'); gatewayBrand.src = './assets/zalopay-wordmark-v2.png'; gatewayBrand.alt = 'Zalopay';
       const back = element('button','button',t('Return to checkout')); back.type = 'button'; gateway.append(gatewayBrand, back); content.append(gateway);
       back.addEventListener('click', () => { gateway.hidden = true; action.hidden = false; update(checkout.getState()); action.focus(); });
       action.addEventListener('click', async () => {
